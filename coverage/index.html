@@ -42,7 +42,7 @@
 		/* Show cursor points on the headers to show that they are clickable */
 		th { background-color: #f2f2f2; cursor: pointer; }
 		th.sortable {
-			cursor: pointer;
+			cursor: grab;
 			user-select: none;
 			white-space: nowrap;
 		}
@@ -54,6 +54,11 @@
 			color: #000;	/* dark for active */
 			font-weight: bold;
 		}
+		/* Prevent child spans intercepting drag events so enter/leave fire only on the th */
+		th.sortable .label,
+		th.sortable .arrow { pointer-events: none; }
+		th.col-dragging { opacity: 0.4; cursor: grabbing; }
+		th.col-drag-over { outline: 2px dashed #555; background-color: #d8eaff !important; }
 		.sparkline {
 			display: inline-block;
 			vertical-align: middle;
@@ -137,7 +142,7 @@
 	<img src="https://img.shields.io/badge/coverage-54%25-red" alt="Coverage badge">
 </div>
 <h1>Grammar::Improver</h1><h2>Coverage Report</h2>
-<table data-sort-col="0" data-sort-order="asc">
+<table data-sort-col="0" data-sort-order="asc" data-table-id="coverage">
 <!-- Make the column headers clickable -->
 <thead>
 <tr>
@@ -153,7 +158,7 @@
 
 <tbody>
 
-<tr class="low"><td><a href="blib-lib-Grammar-Improver-pm.html" title="View coverage line by line" target="_blank">blib/lib/Grammar/Improver.pm</a> <a href="https://github.com/nigelhorne/Grammar-Improver/blob/839bc43c740b8a7496bfa0d6e5d340bb5fe6b530/blib/lib/Grammar/Improver.pm" class="icon-link" title="View source on GitHub">&#128269;</a><canvas class="sparkline" width="80" height="20" data-points="54.5,54.1,54.1,54.1,54.1,54.1,54.1,54.1"></canvas></td><td>56.2</td><td>0.0</td><td>40.0</td><td>90.0</td><td><span class="coverage-badge badge-bad" title="Needs improvement">54.1%</span></td><td class="neutral" title="Previous: 54.1%">&#9679; 0.0%</td></tr>
+<tr class="low"><td><a href="blib-lib-Grammar-Improver-pm.html" title="View coverage line by line" target="_blank">lib/Grammar/Improver.pm</a> <a href="https://github.com/nigelhorne/Grammar-Improver/blob/e7f713da06817fca8bd84c098900475a625a4d04/lib/Grammar/Improver.pm" class="icon-link" title="View source on GitHub">&#128269;</a><canvas class="sparkline" width="80" height="20" data-points="54.5,54.1,54.1,54.1,54.1,54.1,54.1,54.1,54.1"></canvas></td><td>56.2</td><td>0.0</td><td>40.0</td><td>90.0</td><td><span class="coverage-badge badge-bad" title="Needs improvement">54.1%</span></td><td class="neutral" title="Previous: 54.1%">&#9679; 0.0%</td></tr>
 <tr class="summary-row nosort"><td colspan="2"><strong>Summary</strong></td><td colspan="2">1 files</td><td colspan="3">Avg: 54%, Low: 1</td></tr>
 <tr class="med nosort"><td><strong>Total</strong></td><td>56.2</td><td>0.0</td><td>40.0</td><td>90.0</td><td colspan="2"><strong>54.1</strong></td></tr>
 </tbody></table>
@@ -172,12 +177,11 @@
 		<button id="resetZoomBtn" type="button">Reset Zoom</button>
 	</div>
 </div>
-
 <canvas id="coverageTrend" width="600" height="300"></canvas>
 <!-- Zoom controls for the trend chart -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <!-- Add chartjs-plugin-zoom (required for wheel/pinch/drag zoom & pan) -->
-<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.1.1/dist/chartjs-plugin-zoom.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom\@2.1.1/dist/chartjs-plugin-zoom.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
 <script>
 function linearRegression(data) {
@@ -190,7 +194,7 @@ function linearRegression(data) {
 	const sumXY = xs.reduce((acc, val, i) => acc + val * ys[i], 0);
 	const sumX2 = xs.reduce((acc, val) => acc + val * val, 0);
 
-	if (n < 2 || (n * sumX2 - sumX * sumX) === 0) {
+	if(n < 2 || (n * sumX2 - sumX * sumX) === 0) {
 		return [];
 	}
 	const slope = (n * sumXY - sumX * sumY) / (n * sumX2 - sumX * sumX);
@@ -202,22 +206,24 @@ function linearRegression(data) {
 	}));
 }
 
-const dataPoints = [ { x: "2026-02-20T13:43:58-05:00", y: 54.5454545454545, delta: 0, url: "https://github.com/nigelhorne/Grammar-Improver/commit/f7034bc", label: "2026-02-20T13:43:58-05:00", pointBackgroundColor: "gray", comment: "Added basic sanity tests" },
-{ x: "2026-02-20T15:34:13-05:00", y: 54.0540540540541, delta: -0.5, url: "https://github.com/nigelhorne/Grammar-Improver/commit/f98e291", label: "2026-02-20T15:34:13-05:00", pointBackgroundColor: "red", comment: "Updated cpanfile" },
-{ x: "2026-06-30T11:36:58-04:00", y: 54.0540540540541, delta: 0.0, url: "https://github.com/nigelhorne/Grammar-Improver/commit/da4788f", label: "2026-06-30T11:36:58-04:00", pointBackgroundColor: "gray", comment: "Merge pull request #4 from nigelhorne/dependabot/github_actions/actions/checkout-7" },
-{ x: "2026-07-09T14:12:02-04:00", y: 54.0540540540541, delta: 0.0, url: "https://github.com/nigelhorne/Grammar-Improver/commit/0bd6454", label: "2026-07-09T14:12:02-04:00", pointBackgroundColor: "gray", comment: "Merge pull request #5 from nigelhorne/dependabot/github_actions/actions/cache-6" },
-{ x: "2026-08-22T23:20:42-04:00", y: 54.0540540540541, delta: 0.0, url: "https://github.com/nigelhorne/Grammar-Improver/commit/b682ef8", label: "2026-08-22T23:20:42-04:00", pointBackgroundColor: "gray", comment: "Merge pull request #6 from nigelhorne/dependabot/github_actions/shogo82148/actions-setup-perl-1.42.0" },
-{ x: "2026-08-25T19:14:02-04:00", y: 54.0540540540541, delta: 0.0, url: "https://github.com/nigelhorne/Grammar-Improver/commit/ef0cf3d", label: "2026-08-25T19:14:02-04:00", pointBackgroundColor: "gray", comment: "Merge pull request #7 from nigelhorne/dependabot/github_actions/shogo82148/actions-setup-perl-1.43.1" },
-{ x: "2026-09-19T11:53:29-04:00", y: 54.0540540540541, delta: 0.0, url: "https://github.com/nigelhorne/Grammar-Improver/commit/5ce8464", label: "2026-09-19T11:53:29-04:00", pointBackgroundColor: "gray", comment: "Merge pull request #8 from nigelhorne/dependabot/github_actions/shogo82148/actions-setup-perl-1.44.0" },
-{ x: "2026-10-21T05:31:01-04:00", y: 54.0540540540541, delta: 0.0, url: "https://github.com/nigelhorne/Grammar-Improver/commit/5fbc6c4", label: "2026-10-21T05:31:01-04:00", pointBackgroundColor: "gray", comment: "Merge pull request #9 from nigelhorne/dependabot/github_actions/shogo82148/actions-setup-perl-1.44.2" } ];
 
+const dataPoints = [ { x: "2026-02-20T13:43:58-05:00", y: 54.5454545454545, delta: 0, url: "https://github.com/nigelhorne/Grammar-Improver/commit/f7034bc58a5e4572159e9787b840a6e5c5d03f98", label: "2026-02-20T13:43:58-05:00", pointBackgroundColor: "gray", comment: "Added basic sanity tests" },
+{ x: "2026-02-20T15:34:13-05:00", y: 54.0540540540541, delta: -0.5, url: "https://github.com/nigelhorne/Grammar-Improver/commit/f98e291b43a2258d9901615d586b368d006fb63d", label: "2026-02-20T15:34:13-05:00", pointBackgroundColor: "red", comment: "Updated cpanfile" },
+{ x: "2026-06-30T11:36:58-04:00", y: 54.0540540540541, delta: 0.0, url: "https://github.com/nigelhorne/Grammar-Improver/commit/da4788f0b5121cfe43b9f39f56a6a3311c219115", label: "2026-06-30T11:36:58-04:00", pointBackgroundColor: "gray", comment: "Merge pull request #4 from nigelhorne/dependabot/github_actions/actions/checkout-7" },
+{ x: "2026-07-09T14:12:02-04:00", y: 54.0540540540541, delta: 0.0, url: "https://github.com/nigelhorne/Grammar-Improver/commit/0bd6454a1841f85646c6139d29faf426c8bc7152", label: "2026-07-09T14:12:02-04:00", pointBackgroundColor: "gray", comment: "Merge pull request #5 from nigelhorne/dependabot/github_actions/actions/cache-6" },
+{ x: "2026-08-22T23:20:42-04:00", y: 54.0540540540541, delta: 0.0, url: "https://github.com/nigelhorne/Grammar-Improver/commit/b682ef871a34bfe9b717053969b938f77be3851c", label: "2026-08-22T23:20:42-04:00", pointBackgroundColor: "gray", comment: "Merge pull request #6 from nigelhorne/dependabot/github_actions/shogo82148/actions-setup-perl-1.42.0" },
+{ x: "2026-08-25T19:14:02-04:00", y: 54.0540540540541, delta: 0.0, url: "https://github.com/nigelhorne/Grammar-Improver/commit/ef0cf3d45a67aba88d98ab813a52d80da01ae0ac", label: "2026-08-25T19:14:02-04:00", pointBackgroundColor: "gray", comment: "Merge pull request #7 from nigelhorne/dependabot/github_actions/shogo82148/actions-setup-perl-1.43.1" },
+{ x: "2026-09-19T11:53:29-04:00", y: 54.0540540540541, delta: 0.0, url: "https://github.com/nigelhorne/Grammar-Improver/commit/5ce846458a12bc2161c24045a1697964bb440e95", label: "2026-09-19T11:53:29-04:00", pointBackgroundColor: "gray", comment: "Merge pull request #8 from nigelhorne/dependabot/github_actions/shogo82148/actions-setup-perl-1.44.0" },
+{ x: "2026-10-21T05:31:01-04:00", y: 54.0540540540541, delta: 0.0, url: "https://github.com/nigelhorne/Grammar-Improver/commit/5fbc6c4f649cb01babe78ad8207817d75b1cf3fa", label: "2026-10-21T05:31:01-04:00", pointBackgroundColor: "gray", comment: "Merge pull request #9 from nigelhorne/dependabot/github_actions/shogo82148/actions-setup-perl-1.44.2" },
+{ x: "2026-10-28T23:09:26-04:00", y: 27.027027027027, delta: -27.0, url: "https://github.com/nigelhorne/Grammar-Improver/commit/839bc43c740b8a7496bfa0d6e5d340bb5fe6b530", label: "2026-10-28T23:09:26-04:00", pointBackgroundColor: "red", comment: "Merge pull request #10 from nigelhorne/dependabot/github_actions/shogo82148/actions-setup-perl-1.44.3" },
+{ x: "2026-12-01T03:16:59+00:00", y: 54.0540540540541, delta: 27.0, url: "https://github.com/nigelhorne/Grammar-Improver/commit/e7f713da06817fca8bd84c098900475a625a4d04", label: "2026-12-01T03:16:59+00:00", pointBackgroundColor: "green", comment: "Remove legacy test dashboard code" } ];
 const regressionPoints = linearRegression(dataPoints);
 // Try to register the zoom plugin (handles different UMD builds)
 (function registerZoomPlugin(){
 	try {
 		const candidates = ['chartjsPluginZoom','ChartZoom','zoomPlugin','chartjs_plugin_zoom','ChartjsPluginZoom','chartjsPluginZoom'];
-		for (const name of candidates) {
-			if (window[name]) {
+		for(const name of candidates) {
+			if(window[name]) {
 				try { Chart.register(window[name]); console.log('Registered zoom plugin:', name); return; } catch(e) { console.warn('zoom register failed for', name, e); }
 			}
 		}
@@ -302,7 +308,7 @@ const chart = new Chart(ctx, {
 			}
 		}, onClick: (e) => {
 			const points = chart.getElementsAtEventForMode(e, 'nearest', { intersect: true }, true);
-			if (points.length) {
+			if(points.length) {
 				const url = chart.data.datasets[0].data[points[0].index].url;
 				window.open(url, '_blank');
 			}
@@ -319,10 +325,10 @@ document.getElementById('toggleTrend').addEventListener('change', function(e) {
 
 // Reset Zoom button handler (calls plugin API if available)
 const resetBtn = document.getElementById('resetZoomBtn');
-if (resetBtn) {
+if(resetBtn) {
 	resetBtn.addEventListener('click', function() {
 		try {
-			if (chart && typeof chart.resetZoom === 'function') {
+			if(chart && typeof chart.resetZoom === 'function') {
 				chart.resetZoom();
 			} else {
 				console.warn('resetZoom not available; zoom plugin may not be registered.');
@@ -333,9 +339,12 @@ if (resetBtn) {
 	});
 }
 
-function sortTable(th, colIndex) {
+function sortTable(th) {
+	// Always recompute colIndex from DOM so it stays correct after drag-reordering.
+	// The historic onclick="sortTable(this, N)" calls still work; the N is ignored.
+	const colIndex = Array.from(th.parentElement.cells).indexOf(th);
 	const table = th.closest("table");
-	if (!table || !table.tBodies.length) return;
+	if(!table || !table.tBodies.length) return;
 
 	const tbody = table.tBodies[0];
 	const rows = Array.from(tbody.rows);
@@ -344,25 +353,34 @@ function sortTable(th, colIndex) {
 	const prevOrder = table.getAttribute("data-sort-order") || "desc";
 	const asc = (prevCol != colIndex) ? true : (prevOrder === "desc");
 
-	const isNumeric = colIndex === 0; // Date column
+	const isDate = th.dataset.sortType === 'date';
 
 	const normalRows = rows.filter(r => !r.classList.contains("nosort"));
 	const fixedRows = rows.filter(r => r.classList.contains("nosort"));
 
 	normalRows.sort((a, b) => {
-		let x = a.cells[colIndex]?.innerText.trim() || "";
-		let y = b.cells[colIndex]?.innerText.trim() || "";
+		const cellA = a.cells[colIndex];
+		const cellB = b.cells[colIndex];
+		let x = (cellA?.dataset.value ?? cellA?.innerText ?? "").trim();
+		let y = (cellB?.dataset.value ?? cellB?.innerText ?? "").trim();
 
-		if (isNumeric) {
+		if(isDate) {
 			x = Date.parse(x) || 0;
 			y = Date.parse(y) || 0;
 		} else {
-			x = x.toLowerCase();
-			y = y.toLowerCase();
+			const nx = parseFloat(x);
+			const ny = parseFloat(y);
+			if(!isNaN(nx) && !isNaN(ny)) {
+				x = nx;
+				y = ny;
+			} else {
+				x = x.toLowerCase();
+				y = y.toLowerCase();
+			}
 		}
 
-		if (x < y) return asc ? -1 : 1;
-		if (x > y) return asc ? 1 : -1;
+		if(x < y) return asc ? -1 : 1;
+		if(x > y) return asc ? 1 : -1;
 		return 0;
 	});
 
@@ -371,11 +389,11 @@ function sortTable(th, colIndex) {
 
 	// Update arrows
 	const headers = table.tHead.rows[0].cells;
-	for (let i = 0; i < headers.length; i++) {
+	for(let i = 0; i < headers.length; i++) {
 		const arrow = headers[i].querySelector(".arrow");
-		if (!arrow) continue;
+		if(!arrow) continue;
 
-		if (i === colIndex) {
+		if(i === colIndex) {
 			arrow.textContent = asc ? "▲" : "▼";
 			arrow.classList.add("active");
 		} else {
@@ -386,34 +404,241 @@ function sortTable(th, colIndex) {
 
 	table.setAttribute("data-sort-col", colIndex);
 	table.setAttribute("data-sort-order", asc ? "asc" : "desc");
+	saveSortState(table);
 }
 
+// ---------------------------------------------------------
+// Column drag-to-reorder
+// ---------------------------------------------------------
+let _dragSrcTh = null;
+let _initializingTables = false;
+
+// ---------------------------------------------------------
+// localStorage persistence for sort state and column order
+// ---------------------------------------------------------
+function _tableId(table) {
+	return table ? table.dataset.tableId : null;
+}
+
+function saveColOrder(table) {
+	const id = _tableId(table);
+	if(!id) return;
+	const headerRow = table.tHead && table.tHead.rows[0];
+	if(!headerRow) return;
+	const order = Array.from(headerRow.cells).map(th => parseInt(th.dataset.colId, 10));
+	try { localStorage.setItem('atg_col_order_' + id, JSON.stringify(order)); } catch(e) {}
+}
+
+function saveSortState(table) {
+	if(_initializingTables) return;
+	const id = _tableId(table);
+	if(!id) return;
+	const colIdx = parseInt(table.getAttribute('data-sort-col'), 10);
+	const order  = table.getAttribute('data-sort-order') || 'asc';
+	const headerRow = table.tHead && table.tHead.rows[0];
+	if(!headerRow) return;
+	const th = headerRow.cells[colIdx];
+	const colId = th ? parseInt(th.dataset.colId, 10) : colIdx;
+	try { localStorage.setItem('atg_sort_' + id, JSON.stringify({colId, order})); } catch(e) {}
+}
+
+function _restoreColOrder(table, savedOrder) {
+	const headerRow = table.tHead && table.tHead.rows[0];
+	if(!headerRow) return;
+	const placed = new Set();
+	savedOrder.forEach((wantedId, dstPos) => {
+		const srcTh = Array.from(headerRow.cells).find(
+			th => parseInt(th.dataset.colId, 10) === wantedId && !placed.has(th)
+		);
+		if(!srcTh) return;
+		const srcIdx = Array.from(headerRow.cells).indexOf(srcTh);
+		const dstIdx = dstPos < headerRow.cells.length ? dstPos : headerRow.cells.length - 1;
+		if(srcIdx === dstIdx) { placed.add(srcTh); return; }
+		Array.from(table.rows).forEach(row => {
+			if(row.cells.length <= Math.max(srcIdx, dstIdx)) return;
+			const moved = row.cells[srcIdx];
+			const ref = row.cells[dstIdx];
+			if(srcIdx < dstIdx) row.insertBefore(moved, ref ? ref.nextSibling : null);
+			else row.insertBefore(moved, ref);
+		});
+		placed.add(srcTh);
+	});
+}
+
+function _applySort(table, th, order) {
+	// Force the desired direction then call sortTable
+	const colIndex = Array.from(th.parentElement.cells).indexOf(th);
+	// Preset state so sortTable's toggle logic lands on `order`
+	table.setAttribute('data-sort-col', colIndex === 0 ? -1 : 0); // make it differ
+	table.setAttribute('data-sort-order', order === 'asc' ? 'desc' : 'asc');
+	sortTable(th);
+}
+
+function _colDragStart(e) {
+	_dragSrcTh = this;
+	e.dataTransfer.effectAllowed = 'move';
+	e.dataTransfer.setData('text/plain', ''); // required by Firefox
+	this.classList.add('col-dragging');
+}
+
+function _colDragOver(e) {
+	if(!_dragSrcTh || _dragSrcTh === this) return;
+	e.preventDefault();
+	e.dataTransfer.dropEffect = 'move';
+}
+
+function _colDragEnter(e) {
+	if(!_dragSrcTh || _dragSrcTh === this) return;
+	// Clear previous drag-over highlight before setting the new one
+	document.querySelectorAll('th.col-drag-over').forEach(t => t.classList.remove('col-drag-over'));
+	this.classList.add('col-drag-over');
+}
+
+function _colDragLeave(e) {
+	// Only clear when leaving to something truly outside this th
+	if(!this.contains(e.relatedTarget)) {
+		this.classList.remove('col-drag-over');
+	}
+}
+
+function _colDrop(e) {
+	e.preventDefault();
+	e.stopPropagation();
+	if(!_dragSrcTh || _dragSrcTh === this) return false;
+
+	const table = this.closest('table');
+	const srcIdx = Array.from(_dragSrcTh.parentElement.cells).indexOf(_dragSrcTh);
+	const dstIdx = Array.from(this.parentElement.cells).indexOf(this);
+
+	// Move the cell at srcIdx to dstIdx in every row (thead + tbody)
+	Array.from(table.rows).forEach(row => {
+		const cells = row.cells;
+		if(cells.length <= Math.max(srcIdx, dstIdx)) return;
+		const moved = cells[srcIdx];
+		if(srcIdx < dstIdx) {
+			row.insertBefore(moved, cells[dstIdx].nextSibling);
+		} else {
+			row.insertBefore(moved, cells[dstIdx]);
+		}
+	});
+
+	// Update data-sort-col so the next sort-click knows the active column's new position
+	const activeArrow = table.querySelector('thead .arrow.active');
+	if(activeArrow) {
+		const activeTh = activeArrow.closest('th');
+		const newIdx = Array.from(activeTh.parentElement.cells).indexOf(activeTh);
+		table.setAttribute('data-sort-col', newIdx);
+	}
+
+	saveColOrder(table);
+	return false;
+}
+
+function _colDragEnd(e) {
+	this.classList.remove('col-dragging');
+	document.querySelectorAll('th.col-drag-over').forEach(t => t.classList.remove('col-drag-over'));
+	_dragSrcTh = null;
+}
 
 // Initial display.
-// The table has been set up sorted in ascending order on the filename; reflect that in the GUI
+// The coverage table is pre-sorted ascending by filename from Perl; reflect that in the GUI.
+// The mutation and duplication tables are sorted by JS on load so the arrows always match data.
+// Saved column order and sort state are restored from localStorage when present.
 document.addEventListener("DOMContentLoaded", () => {
-	const table = document.querySelector("table");
-	if (!table) return;
+	_initializingTables = true;
 
-	const headers = table.tHead.rows[0].cells;
-	for (let i = 0; i < headers.length; i++) {
-		const arrow = headers[i].querySelector(".arrow");
-		if (!arrow) continue;
+	// Assign original column indices as data-col-id (must be done before any reordering)
+	document.querySelectorAll('table[data-table-id]').forEach(table => {
+		const headerRow = table.tHead && table.tHead.rows[0];
+		if(!headerRow) return;
+		Array.from(headerRow.cells).forEach((th, i) => { th.dataset.colId = i; });
+	});
 
-		if (i === 0) {
-			arrow.textContent = "▲";
-			arrow.classList.add("active");
-		} else {
-			arrow.textContent = "▲";
-			arrow.classList.remove("active");
+	// Restore saved column order, then sort state, for every identified table
+	document.querySelectorAll('table[data-table-id]').forEach(table => {
+		const id = _tableId(table);
+		// --- column order ---
+		let savedOrder = null;
+		try { savedOrder = JSON.parse(localStorage.getItem('atg_col_order_' + id)); } catch(e) {}
+		if(Array.isArray(savedOrder) && savedOrder.length) {
+			_restoreColOrder(table, savedOrder);
+		}
+
+		// --- sort state ---
+		let savedSort = null;
+		try { savedSort = JSON.parse(localStorage.getItem('atg_sort_' + id)); } catch(e) {}
+		if(savedSort && typeof savedSort.colId === 'number') {
+			const headerRow = table.tHead && table.tHead.rows[0];
+			const th = headerRow && Array.from(headerRow.cells).find(
+				c => parseInt(c.dataset.colId, 10) === savedSort.colId
+			);
+			if(th) {
+				_applySort(table, th, savedSort.order || 'asc');
+				return; // done with this table
+			}
+		}
+
+		// No saved sort — apply defaults
+		if(table.classList.contains('mut-table')) {
+			// Score% column (original col 5)
+			const headerRow = table.tHead && table.tHead.rows[0];
+			const th = headerRow && Array.from(headerRow.cells).find(
+				c => parseInt(c.dataset.colId, 10) === 5
+			);
+			if(th) _applySort(table, th, 'asc');
+		} else if(table.classList.contains('dup-table')) {
+			// File column (original col 0)
+			const headerRow = table.tHead && table.tHead.rows[0];
+			const th = headerRow && Array.from(headerRow.cells).find(
+				c => parseInt(c.dataset.colId, 10) === 0
+			);
+			if(th) _applySort(table, th, 'asc');
+		} else if(table.classList.contains('sortable-table') && !table.classList.contains('mut-table') && !table.classList.contains('dup-table')) {
+			// CPAN Testers: sort by Date (original col 0) ascending
+			const headerRow = table.tHead && table.tHead.rows[0];
+			const th = headerRow && Array.from(headerRow.cells).find(
+				c => parseInt(c.dataset.colId, 10) === 0
+			);
+			if(th) _applySort(table, th, 'asc');
+		}
+	});
+
+	// Coverage table: pre-sorted ascending by File (col 0) from Perl — just update arrows
+	const covTable = document.querySelector("table[data-table-id='coverage']");
+	if(covTable && covTable.tHead) {
+		const id = _tableId(covTable);
+		let savedSort = null;
+		try { savedSort = JSON.parse(localStorage.getItem('atg_sort_' + id)); } catch(e) {}
+		if(!savedSort) {
+			const headers = covTable.tHead.rows[0].cells;
+			for(let i = 0; i < headers.length; i++) {
+				const arrow = headers[i].querySelector(".arrow");
+				if(!arrow) continue;
+				arrow.textContent = "▲";
+				arrow.classList.toggle("active", i === 0);
+			}
 		}
 	}
+
+	_initializingTables = false;
+
+	// Wire up drag-to-reorder on every sortable column header
+	document.querySelectorAll('th.sortable').forEach(th => {
+		th.setAttribute('draggable', 'true');
+		th.title = (th.title ? th.title + ' · ' : '') + 'Drag to reorder columns';
+		th.addEventListener('dragstart',  _colDragStart);
+		th.addEventListener('dragover',   _colDragOver);
+		th.addEventListener('dragenter',  _colDragEnter);
+		th.addEventListener('dragleave',  _colDragLeave);
+		th.addEventListener('drop',       _colDrop);
+		th.addEventListener('dragend',    _colDragEnd);
+	});
 });
 
 document.addEventListener("DOMContentLoaded", () => {
 	document.querySelectorAll("canvas.sparkline").forEach(canvas => {
 		const raw = canvas.getAttribute("data-points");
-		if (!raw) return;
+		if(!raw) return;
 		const points = raw.split(",").map(v => parseFloat(v));
 
 		new Chart(canvas.getContext("2d"), {
@@ -463,12 +688,6 @@ function refresh(){
 <p><center>Use mouse wheel or pinch to zoom; drag to pan</center></p>
 <p>No issues active on <a href="https://rt.cpan.org/Public/Dist/Display.html?Name=Grammar-Improver">RT</a></p>
 <h2>CPAN Testers Failures for Grammar-Improver 0.02</h2>
-<h3>Failure Summary</h3>
-<ul>
-<li><b>Perl 5.43.x</b>: 52 failures</li>
-<li><b>freebsd</b>: 26 failures</li>
-<li><b>5.43 / freebsd</b>: 16 failures</li>
-</ul>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
 	const toggleFail = document.getElementById('toggleFail');
@@ -479,7 +698,7 @@ document.addEventListener("DOMContentLoaded", function () {
 	function update() {
 		document.querySelectorAll('tr').forEach(row => {
 			// Skip header rows
-			if (row.querySelector('th')) return;
+			if(row.querySelector('th')) return;
 
 			// Determine row status
 			const isFail = row.classList.contains('cpan-fail');
@@ -490,26 +709,23 @@ document.addEventListener("DOMContentLoaded", function () {
 			// Decide whether to show the row
 			let show = true;
 
-			if (toggleFail && !toggleFail.checked && isFail) show = false;
-			if (toggleUnknown && !toggleUnknown.checked && isUnknown) show = false;
-			if (toggleNA && !toggleNA.checked && isNA) show = false;
-			if (toggleNew && toggleNew.checked && !isNew) show = false;
+			if(toggleFail && !toggleFail.checked && isFail) show = false;
+			if(toggleUnknown && !toggleUnknown.checked && isUnknown) show = false;
+			if(toggleNA && !toggleNA.checked && isNA) show = false;
+			if(toggleNew && toggleNew.checked && !isNew) show = false;
 
 			row.style.display = show ? '' : 'none';
 		});
 	}
 
 	[toggleFail, toggleUnknown, toggleNA, toggleNew].forEach(cb => {
-		if (cb) cb.addEventListener('change', update);
+		if(cb) cb.addEventListener('change', update);
 	});
 
 	update();
 });
-document.addEventListener("DOMContentLoaded", () => {
-	const th = document.querySelector("table.sortable-table th");
-	if (th) sortTable(th, 0);
-});
 </script>
+
 
 <p><em>Showing one failure per OS/Perl combination.</em></p>
 <div style="margin-bottom: 0.5em;">
@@ -526,16 +742,15 @@ document.addEventListener("DOMContentLoaded", () => {
 		NA
 	</label>
 	<label style="margin-left: 1em;">
-	<label style="margin-left: 1em;">
 		<input type="checkbox" id="toggleNew">
 		NEW only
 	</label>
 </div>
 
-<table class="sortable-table" data-sort-col="0" data-sort-order="asc">
+<table class="sortable-table" data-sort-col="0" data-sort-order="asc" data-table-id="cpan">
 <thead>
 <tr>
-	<th class="sortable" onclick="sortTable(this, 0)">
+	<th class="sortable" onclick="sortTable(this, 0)" data-sort-type="date">
 		<span class="label">Date</span> <span class="arrow">&#x25B2;</span>
 	</th>
 	<th class="sortable" onclick="sortTable(this, 1)">
@@ -551,207 +766,271 @@ document.addEventListener("DOMContentLoaded", () => {
 		<span class="label">New</span> <span class="arrow">&#x25B2;</span>
 	</th>
 	<th>Report</th>
+	<th>Repro</th>
 </tr>
 </thead>
 <tbody>
 
-<tr class="cpan-unknown"><td>2026-06-23T01:11:00Z</td><td>openbsd</td><td>5.43.12</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/7b9289fc-6ea0-11f1-a113-b24dcfc99e67" target="_blank">View</a></td></tr>
 <tr class="cpan-unknown"><td>2026-06-14T06:42:00Z</td><td>linux</td><td>5.43.12</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/41bfc464-67bc-11f1-9c4c-cbbc2437e639" target="_blank">View</a></td></tr>
-<tr class="cpan-fail"><td>2026-03-25T19:22:00Z</td><td>openbsd</td><td>5.42.1</td><td>Nigel Horne</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/eb297de6-287f-11f1-a0cc-da2074a5a256" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-09-06T23:23:00Z</td><td>freebsd</td><td>5.45.3</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/f27ba4a6-aa49-11f1-b39f-9f0c0405bcad" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2025-10-31T23:03:00Z</td><td>midnightbsd</td><td>5.43.5</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/d8ef49a6-b6ad-11f0-9197-f262391c5704" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-07-12T13:25:00Z</td><td>dragonfly</td><td>5.44.0 RC2</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/22205e30-7df5-11f1-a33a-c4b9d9696341" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-04-16T03:24:00Z</td><td>dragonfly</td><td>5.43.10</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/bf50b6a6-3943-11f1-a518-cc6095dcfce8" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-01-26T17:02:00Z</td><td>freebsd</td><td>5.43.8</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/cd487fea-fad8-11f0-b91e-cab58d714adb" target="_blank">View</a></td></tr>
-<tr class="cpan-fail"><td>2025-05-21T18:23:00Z</td><td>openbsd</td><td>5.41.12</td><td>Nigel Horne</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/b4bbcc5c-3670-11f0-b401-cbe398273c18" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-09-24T12:53:00Z</td><td>solaris</td><td>5.45.3</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/e4081d66-b816-11f1-a2b5-8963fd19010a" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-07-03T14:58:00Z</td><td>linux</td><td>5.44.0 RC1</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/99d27b64-76ef-11f1-bb77-ee0c958bf6cb" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2025-12-13T09:37:00Z</td><td>solaris</td><td>5.43.6</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/522b97b4-d807-11f0-bbd2-f618b74a7b36" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-07-22T10:18:00Z</td><td>linux</td><td>5.45.1</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/b1a5eb9c-85b6-11f1-bf1d-bc800fdc404a" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-09-30T03:11:00Z</td><td>linux</td><td>5.45.4</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/a209f26c-bc7c-11f1-8b00-9fe887a85406" target="_blank">View</a></td></tr>
-<tr class="cpan-fail"><td>2025-03-18T13:53:00Z</td><td>openbsd</td><td>5.41.8</td><td>Nigel Horne</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/56b2ed2c-0400-11f0-bdb3-9ed7769e3cd1" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2025-10-27T06:21:00Z</td><td>midnightbsd</td><td>5.43.5</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/2afcb080-b2fd-11f0-bc6a-acc5ebc4f5f4" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-06-06T03:01:00Z</td><td>linux</td><td>5.43.12</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/f4aba986-6153-11f1-95a7-8c057a7d20a7" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-07-28T00:15:00Z</td><td>linux</td><td>5.45.2</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/6eaa8804-8a19-11f1-a8d5-848e38ab016f" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-03-02T15:19:00Z</td><td>dragonfly</td><td>5.43.9</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/32a0219e-164b-11f1-9686-c4206cee240d" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-09-04T20:03:00Z</td><td>linux</td><td>5.45.3</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/bd309acc-a89b-11f1-9ff0-b06a07ab1ab5" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2025-11-27T08:37:00Z</td><td>cygwin</td><td>5.40.3</td><td>Peter John Acklam (PJACKLAM)</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/4d75037f-6c85-1014-a249-f265ef72f936" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2025-11-27T10:28:00Z</td><td>freebsd</td><td>5.43.6</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/c81cd232-cb7b-11f0-87dc-ed97e24ae861" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-03-08T03:18:00Z</td><td>dragonfly</td><td>5.43.9</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/7409d3e0-1a9d-11f1-9c1c-c2877afcf505" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-03-22T20:44:00Z</td><td>linux</td><td>5.43.10</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/dff8e03a-262f-11f1-9414-c1864702278c" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2025-10-13T01:33:00Z</td><td>midnightbsd</td><td>5.43.4</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/8f3f84b6-a7d4-11f0-9e0f-a9d8c893f1a1" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-03-26T10:17:00Z</td><td>freebsd</td><td>5.43.10</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/f46e7370-28fc-11f1-a71f-df3f9adf6841" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2025-10-25T14:24:00Z</td><td>freebsd</td><td>5.43.5</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/5a5fce66-b1ae-11f0-b247-e867ea45e86a" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-09-25T13:55:00Z</td><td>freebsd</td><td>5.45.4</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/b8265366-b8e8-11f1-87ca-b416e7d6502e" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-07-23T21:13:00Z</td><td>freebsd</td><td>5.45.2</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/6bc6d4e4-86db-11f1-8781-bf02690eb947" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-07-27T22:42:00Z</td><td>linux</td><td>5.45.2</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/6a1398b0-8a0c-11f1-91d6-b1183d289a4c" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-08-07T06:11:00Z</td><td>openbsd</td><td>5.45.2</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/dbc9fedc-9226-11f1-aba6-ad62bddce12d" target="_blank">View</a></td></tr>
+				<td><a href="https://www.cpantesters.org/cpan/report/41bfc464-67bc-11f1-9c4c-cbbc2437e639" target="_blank">View</a></td><td></td></tr>
 <tr class="cpan-unknown"><td>2025-11-29T18:29:00Z</td><td>midnightbsd</td><td>5.43.6</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/64be72c2-cd51-11f0-b312-8811e604de40" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-05-03T18:26:00Z</td><td>dragonfly</td><td>5.43.11</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/a8853e78-471d-11f1-82d1-ee41db03f7b4" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-08-14T15:16:00Z</td><td>solaris</td><td>5.45.2</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/2c452036-97f3-11f1-bbaf-ab691dbeb856" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2025-10-16T20:37:00Z</td><td>midnightbsd</td><td>5.43.4</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/efea2b4c-aacf-11f0-afdd-a06197b2f457" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-05-16T22:22:00Z</td><td>openbsd</td><td>5.43.11</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/c39c3272-5175-11f1-bc7c-d8c9600b0646" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-10-01T01:27:00Z</td><td>dragonfly</td><td>5.45.4</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/47e1d244-bd37-11f1-b086-9f102cd52c47" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2025-11-19T14:32:00Z</td><td>dragonfly</td><td>5.43.5</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/8baabfee-c554-11f0-897e-e00ddb21c9c8" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-09-18T14:12:00Z</td><td>openbsd</td><td>5.45.3</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/f1ce7a5e-b36a-11f1-ac94-c934930daf45" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-05-17T18:55:00Z</td><td>freebsd</td><td>5.43.11</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/f35b7912-5221-11f1-ae9c-dc5ac4c2b191" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-07-06T14:53:00Z</td><td>solaris</td><td>5.44.0 RC1</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/61dbed50-794a-11f1-bb56-fa196e68effd" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-10-14T08:08:00Z</td><td>openbsd</td><td>5.45.4</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/7ce24fb8-c7a6-11f1-b21d-8db38ff0cca6" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-09-06T03:24:00Z</td><td>solaris</td><td>5.45.3</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/6ede11e4-a9a2-11f1-a85b-9ba7e858b793" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2025-12-27T20:35:00Z</td><td>freebsd</td><td>5.43.7</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/89b6eb9a-e363-11f0-a5e7-cc628b26b8d3" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2025-12-02T10:57:00Z</td><td>dragonfly</td><td>5.43.6</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/be02faec-cf6d-11f0-bd88-95016ca5aebb" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2025-12-22T10:18:00Z</td><td>freebsd</td><td>5.43.7</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/9e90da46-df1f-11f0-a8ee-e7318d100e74" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2025-10-15T23:21:00Z</td><td>linux</td><td>5.43.4</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/bd89e208-aa1d-11f0-8d9c-f2cf9bfdaa64" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-10-25T22:44:00Z</td><td>dragonfly</td><td>5.45.5</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/b26ef88e-d0c5-11f1-981f-82ee4b4a1c81" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2025-12-01T22:57:00Z</td><td>freebsd</td><td>5.43.6</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/275c106a-cf09-11f0-94e1-a62c25ac14de" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-03-23T23:18:00Z</td><td>freebsd</td><td>5.43.10</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/909ee0b8-270e-11f1-b83a-a1631d89c676" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-07-22T13:05:00Z</td><td>openbsd</td><td>5.45.0</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/0d4966ba-85ce-11f1-aab6-e2fc82ead71a" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-06-28T10:33:00Z</td><td>freebsd</td><td>5.44.0 RC1</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/c9683ae2-72dc-11f1-ae0d-8f6c7c4ae986" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-06-30T13:33:00Z</td><td>linux</td><td>5.44.0 RC1</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/3e868552-7488-11f1-b8eb-93b3919f947a" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2025-11-26T09:45:00Z</td><td>solaris</td><td>5.43.6</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/b3435a68-caac-11f0-9b0b-8d1ec795df37" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-05-14T06:16:00Z</td><td>linux</td><td>5.43.11</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/780392a8-4f5c-11f1-b9e8-9ada7b0e5404" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2025-10-16T06:19:00Z</td><td>solaris</td><td>5.43.4</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/0c201f2e-aa58-11f0-b4ac-8595702c9b85" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-09-09T17:51:00Z</td><td>dragonfly</td><td>5.45.3</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/0a6ce348-ac77-11f1-8968-c7888b032b9a" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2025-10-23T10:27:00Z</td><td>freebsd</td><td>5.43.4</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/d74d21a4-affa-11f0-ab25-ad0dbe85b8b6" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-10-07T18:25:00Z</td><td>linux</td><td>5.45.4</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/89e0762e-c27c-11f1-a16b-ea2277c41333" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-08-01T23:07:00Z</td><td>freebsd</td><td>5.45.2</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/c739dfaa-8dfd-11f1-b6f0-d31114019a98" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-07-27T02:28:00Z</td><td>dragonfly</td><td>5.45.2</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/e884a9e6-8962-11f1-9ae4-aa7fdd29a5c9" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-03-31T16:34:00Z</td><td>solaris</td><td>5.43.10</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/7be36d30-2d1f-11f1-9a36-a64c7ef5a870" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-05-21T05:13:00Z</td><td>solaris</td><td>5.43.11</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/cc455596-54d3-11f1-84db-c354ffcc9238" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-06-10T05:44:00Z</td><td>freebsd</td><td>5.43.12</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/78064ba4-648f-11f1-b6ea-b69f8413a2e2" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-04-29T10:10:00Z</td><td>openbsd</td><td>5.43.11</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/9c5e620e-43b3-11f1-9c73-81ba4d2b23fc" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-08-20T15:20:00Z</td><td>dragonfly</td><td>5.45.2</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/bf3edfc4-9caa-11f1-8b5d-85d7c9152ba2" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2025-12-04T03:59:00Z</td><td>midnightbsd</td><td>5.43.6</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/9f69da7a-d0c5-11f0-bae6-b81e09ff4b23" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-10-04T19:44:00Z</td><td>freebsd</td><td>5.45.4</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/0a14db12-c02c-11f1-b37f-a4df959e8a71" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-01-25T16:53:00Z</td><td>freebsd</td><td>5.43.8</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/5bb8c2ec-fa0e-11f0-ad64-f857df09d776" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-08-31T12:01:00Z</td><td>openbsd</td><td>5.45.3</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/ae61a3f8-a533-11f1-8ef6-c2de9a526020" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2025-11-07T08:25:00Z</td><td>solaris</td><td>5.43.5</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/51a92876-bbb3-11f0-aa78-b8e805efd97a" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-05-07T03:13:00Z</td><td>linux</td><td>5.43.11</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/bd6dcbe6-49c2-11f1-ab43-e141c9b28dcd" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-07-19T10:22:00Z</td><td>linux</td><td>5.45.0</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/cab27536-835b-11f1-92f2-ba5f2a34f5d4" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2025-11-25T15:10:00Z</td><td>dragonfly</td><td>5.43.6</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/f23ed144-ca10-11f0-a6bc-be0a86f7a9b4" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-10-18T20:56:00Z</td><td>solaris</td><td>5.45.4</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/5c54b19e-cb36-11f1-aa37-922bdba54590" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-07-11T08:37:00Z</td><td>freebsd</td><td>5.44.0 RC1</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/cc8bab1a-7d03-11f1-a679-b9a304611f2d" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-01-26T23:10:00Z</td><td>dragonfly</td><td>5.43.8</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/39e6f356-fb0c-11f0-87af-a21fcf328d1c" target="_blank">View</a></td></tr>
-<tr class="cpan-fail"><td>2025-01-11T12:28:00Z</td><td>freebsd</td><td>5.20.1</td><td>Slaven Rezi&#x107;</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/7f073dcc-d017-11ef-a4db-ad536e8775ea" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-08-27T02:42:00Z</td><td>freebsd</td><td>5.45.3</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/ec3b1c20-a1c0-11f1-9a5c-f07bf2812618" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-05-02T04:35:00Z</td><td>solaris</td><td>5.43.11</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/5731d7ea-45e0-11f1-8453-f79f0c0ce785" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-03-25T15:25:00Z</td><td>linux</td><td>5.43.10</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/dc84903a-285e-11f1-b706-c93d68b209bf" target="_blank">View</a></td></tr>
+				<td><a href="https://www.cpantesters.org/cpan/report/64be72c2-cd51-11f0-b312-8811e604de40" target="_blank">View</a></td><td></td></tr>
 <tr class="cpan-unknown"><td>2026-07-14T19:03:00Z</td><td>linux</td><td>5.44.0 RC2</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/b7423778-7fb6-11f1-ad7f-d5355171d0d6" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-03-24T23:06:00Z</td><td>solaris</td><td>5.43.10</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/06ba32da-27d6-11f1-9fdc-dd6f80db345b" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-06-05T18:39:00Z</td><td>solaris</td><td>5.43.12</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/d3645d68-610d-11f1-ad22-86e06900ce24" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-10-28T18:49:00Z</td><td>linux</td><td>5.45.5</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/566ffb54-d300-11f1-8c2e-bf44896edcfe" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-02-25T07:32:00Z</td><td>freebsd</td><td>5.43.9</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/2e251710-121c-11f1-aa55-b0f3f5c28acb" target="_blank">View</a></td></tr>
+				<td><a href="https://www.cpantesters.org/cpan/report/b7423778-7fb6-11f1-ad7f-d5355171d0d6" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-09-18T14:12:00Z</td><td>openbsd</td><td>5.45.3</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/f1ce7a5e-b36a-11f1-ac94-c934930daf45" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-06-28T10:33:00Z</td><td>freebsd</td><td>5.44.0 RC1</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/c9683ae2-72dc-11f1-ae0d-8f6c7c4ae986" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2025-12-01T22:57:00Z</td><td>freebsd</td><td>5.43.6</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/275c106a-cf09-11f0-94e1-a62c25ac14de" target="_blank">View</a></td><td></td></tr>
 <tr class="cpan-unknown"><td>2026-03-02T11:26:00Z</td><td>freebsd</td><td>5.43.9</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/9b531d16-162a-11f1-baf2-bfb4e167161b" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-04-23T17:04:00Z</td><td>dragonfly</td><td>5.43.10</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/89eaf884-3f36-11f1-98ec-d749bb7bbfac" target="_blank">View</a></td></tr>
+				<td><a href="https://www.cpantesters.org/cpan/report/9b531d16-162a-11f1-baf2-bfb4e167161b" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-11-08T16:37:00Z</td><td>solaris</td><td>5.45.5</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/acc54258-db92-11f1-9fd5-c73219bb4969" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-05-14T06:16:00Z</td><td>linux</td><td>5.43.11</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/780392a8-4f5c-11f1-b9e8-9ada7b0e5404" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-03-08T03:18:00Z</td><td>dragonfly</td><td>5.43.9</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/7409d3e0-1a9d-11f1-9c1c-c2877afcf505" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-fail"><td>2025-05-21T18:23:00Z</td><td>openbsd</td><td>5.41.12</td><td>Nigel Horne</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/b4bbcc5c-3670-11f0-b401-cbe398273c18" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2025-12-02T10:57:00Z</td><td>dragonfly</td><td>5.43.6</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/be02faec-cf6d-11f0-bd88-95016ca5aebb" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2025-10-16T06:19:00Z</td><td>solaris</td><td>5.43.4</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/0c201f2e-aa58-11f0-b4ac-8595702c9b85" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-07-27T22:42:00Z</td><td>linux</td><td>5.45.2</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/6a1398b0-8a0c-11f1-91d6-b1183d289a4c" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-01-25T16:53:00Z</td><td>freebsd</td><td>5.43.8</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/5bb8c2ec-fa0e-11f0-ad64-f857df09d776" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-07-22T10:18:00Z</td><td>linux</td><td>5.45.1</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/b1a5eb9c-85b6-11f1-bf1d-bc800fdc404a" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-08-14T15:16:00Z</td><td>solaris</td><td>5.45.2</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/2c452036-97f3-11f1-bbaf-ab691dbeb856" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2025-11-27T10:28:00Z</td><td>freebsd</td><td>5.43.6</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/c81cd232-cb7b-11f0-87dc-ed97e24ae861" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2025-11-07T08:25:00Z</td><td>solaris</td><td>5.43.5</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/51a92876-bbb3-11f0-aa78-b8e805efd97a" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-03-26T10:17:00Z</td><td>freebsd</td><td>5.43.10</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/f46e7370-28fc-11f1-a71f-df3f9adf6841" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-10-14T08:08:00Z</td><td>openbsd</td><td>5.45.4</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/7ce24fb8-c7a6-11f1-b21d-8db38ff0cca6" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2025-12-04T03:59:00Z</td><td>midnightbsd</td><td>5.43.6</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/9f69da7a-d0c5-11f0-bae6-b81e09ff4b23" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-08-07T06:11:00Z</td><td>openbsd</td><td>5.45.2</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/dbc9fedc-9226-11f1-aba6-ad62bddce12d" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-fail"><td>2026-03-25T19:22:00Z</td><td>openbsd</td><td>5.42.1</td><td>Nigel Horne</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/eb297de6-287f-11f1-a0cc-da2074a5a256" target="_blank">View</a></td><td></td></tr>
 <tr class="cpan-unknown"><td>2026-07-14T01:39:00Z</td><td>linux</td><td>5.44.0 RC2</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/d58feb5e-7f24-11f1-928c-f8c83cc26502" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2025-11-20T05:35:00Z</td><td>freebsd</td><td>5.43.5</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/c4282220-c5d2-11f0-bb2d-97c3aba58693" target="_blank">View</a></td></tr>
+				<td><a href="https://www.cpantesters.org/cpan/report/d58feb5e-7f24-11f1-928c-f8c83cc26502" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-07-12T13:25:00Z</td><td>dragonfly</td><td>5.44.0 RC2</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/22205e30-7df5-11f1-a33a-c4b9d9696341" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-01-26T17:02:00Z</td><td>freebsd</td><td>5.43.8</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/cd487fea-fad8-11f0-b91e-cab58d714adb" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-06-23T01:11:00Z</td><td>openbsd</td><td>5.43.12</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/7b9289fc-6ea0-11f1-a113-b24dcfc99e67" target="_blank">View</a></td><td></td></tr>
 <tr class="cpan-unknown"><td>2026-08-29T09:17:00Z</td><td>linux</td><td>5.45.3</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/74ccf5f2-a38a-11f1-ac77-ec6fd2e22402" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-05-10T01:01:00Z</td><td>freebsd</td><td>5.43.11</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/d4d579e6-4c0b-11f1-9898-fc4b7e2c1315" target="_blank">View</a></td></tr>
+				<td><a href="https://www.cpantesters.org/cpan/report/74ccf5f2-a38a-11f1-ac77-ec6fd2e22402" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-11-03T05:38:00Z</td><td>linux</td><td>5.45.5</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/bf4a8134-d748-11f1-8951-81d5ab1eee84" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-05-07T03:13:00Z</td><td>linux</td><td>5.43.11</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/bd6dcbe6-49c2-11f1-ab43-e141c9b28dcd" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-fail"><td>2025-03-18T13:53:00Z</td><td>openbsd</td><td>5.41.8</td><td>Nigel Horne</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/56b2ed2c-0400-11f0-bdb3-9ed7769e3cd1" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-07-28T00:15:00Z</td><td>linux</td><td>5.45.2</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/6eaa8804-8a19-11f1-a8d5-848e38ab016f" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-08-01T23:07:00Z</td><td>freebsd</td><td>5.45.2</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/c739dfaa-8dfd-11f1-b6f0-d31114019a98" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2025-10-25T14:24:00Z</td><td>freebsd</td><td>5.43.5</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/5a5fce66-b1ae-11f0-b247-e867ea45e86a" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-10-18T20:56:00Z</td><td>solaris</td><td>5.45.4</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/5c54b19e-cb36-11f1-aa37-922bdba54590" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-11-12T23:42:00Z</td><td>dragonfly</td><td>5.45.5</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/a8449c02-def2-11f1-bff4-cf33d4e6c398" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2025-10-15T23:21:00Z</td><td>linux</td><td>5.43.4</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/bd89e208-aa1d-11f0-8d9c-f2cf9bfdaa64" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-06-06T03:01:00Z</td><td>linux</td><td>5.43.12</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/f4aba986-6153-11f1-95a7-8c057a7d20a7" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-07-06T14:53:00Z</td><td>solaris</td><td>5.44.0 RC1</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/61dbed50-794a-11f1-bb56-fa196e68effd" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-07-19T10:22:00Z</td><td>linux</td><td>5.45.0</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/cab27536-835b-11f1-92f2-ba5f2a34f5d4" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2025-10-23T10:27:00Z</td><td>freebsd</td><td>5.43.4</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/d74d21a4-affa-11f0-ab25-ad0dbe85b8b6" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-07-03T14:58:00Z</td><td>linux</td><td>5.44.0 RC1</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/99d27b64-76ef-11f1-bb77-ee0c958bf6cb" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2025-10-13T01:33:00Z</td><td>midnightbsd</td><td>5.43.4</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/8f3f84b6-a7d4-11f0-9e0f-a9d8c893f1a1" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-07-23T21:13:00Z</td><td>freebsd</td><td>5.45.2</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/6bc6d4e4-86db-11f1-8781-bf02690eb947" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-05-03T18:26:00Z</td><td>dragonfly</td><td>5.43.11</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/a8853e78-471d-11f1-82d1-ee41db03f7b4" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2025-10-16T20:37:00Z</td><td>midnightbsd</td><td>5.43.4</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/efea2b4c-aacf-11f0-afdd-a06197b2f457" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-10-04T19:44:00Z</td><td>freebsd</td><td>5.45.4</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/0a14db12-c02c-11f1-b37f-a4df959e8a71" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-09-09T17:51:00Z</td><td>dragonfly</td><td>5.45.3</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/0a6ce348-ac77-11f1-8968-c7888b032b9a" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-05-02T04:35:00Z</td><td>solaris</td><td>5.43.11</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/5731d7ea-45e0-11f1-8453-f79f0c0ce785" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-06-05T18:39:00Z</td><td>solaris</td><td>5.43.12</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/d3645d68-610d-11f1-ad22-86e06900ce24" target="_blank">View</a></td><td></td></tr>
 <tr class="cpan-unknown"><td>2026-10-24T16:46:00Z</td><td>freebsd</td><td>5.45.5</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/6c454cb0-cfca-11f1-b016-f9ecb6a64ea3" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-06-15T21:34:00Z</td><td>dragonfly</td><td>5.43.12</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/0e3f12b0-6902-11f1-ab29-e24922bb4f0c" target="_blank">View</a></td></tr>
-<tr class="cpan-unknown"><td>2026-06-26T09:06:00Z</td><td>dragonfly</td><td>5.44.0 RC1</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/58d96e8a-713e-11f1-ba63-f2001d0fb9ee" target="_blank">View</a></td></tr>
+				<td><a href="https://www.cpantesters.org/cpan/report/6c454cb0-cfca-11f1-b016-f9ecb6a64ea3" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2025-12-27T20:35:00Z</td><td>freebsd</td><td>5.43.7</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/89b6eb9a-e363-11f0-a5e7-cc628b26b8d3" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-09-06T03:24:00Z</td><td>solaris</td><td>5.45.3</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/6ede11e4-a9a2-11f1-a85b-9ba7e858b793" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-11-29T10:27:00Z</td><td>openbsd</td><td>5.45.6</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/7af2c1d0-ebdf-11f1-8db6-c8a2b26129b4" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-03-24T23:06:00Z</td><td>solaris</td><td>5.43.10</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/06ba32da-27d6-11f1-9fdc-dd6f80db345b" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2025-10-31T23:03:00Z</td><td>midnightbsd</td><td>5.43.5</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/d8ef49a6-b6ad-11f0-9197-f262391c5704" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-fail"><td>2025-01-11T12:28:00Z</td><td>freebsd</td><td>5.20.1</td><td>Slaven Rezi&#x107;</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/7f073dcc-d017-11ef-a4db-ad536e8775ea" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2025-12-13T09:37:00Z</td><td>solaris</td><td>5.43.6</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/522b97b4-d807-11f0-bbd2-f618b74a7b36" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-08-31T12:01:00Z</td><td>openbsd</td><td>5.45.3</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/ae61a3f8-a533-11f1-8ef6-c2de9a526020" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-05-17T18:55:00Z</td><td>freebsd</td><td>5.43.11</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/f35b7912-5221-11f1-ae9c-dc5ac4c2b191" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2025-11-25T15:10:00Z</td><td>dragonfly</td><td>5.43.6</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/f23ed144-ca10-11f0-a6bc-be0a86f7a9b4" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-10-07T18:25:00Z</td><td>linux</td><td>5.45.4</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/89e0762e-c27c-11f1-a16b-ea2277c41333" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-03-23T23:18:00Z</td><td>freebsd</td><td>5.43.10</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/909ee0b8-270e-11f1-b83a-a1631d89c676" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-09-24T12:53:00Z</td><td>solaris</td><td>5.45.3</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/e4081d66-b816-11f1-a2b5-8963fd19010a" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-02-25T07:32:00Z</td><td>freebsd</td><td>5.43.9</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/2e251710-121c-11f1-aa55-b0f3f5c28acb" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-08-27T02:42:00Z</td><td>freebsd</td><td>5.45.3</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/ec3b1c20-a1c0-11f1-9a5c-f07bf2812618" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-05-21T05:13:00Z</td><td>solaris</td><td>5.43.11</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/cc455596-54d3-11f1-84db-c354ffcc9238" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-09-06T23:23:00Z</td><td>freebsd</td><td>5.45.3</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/f27ba4a6-aa49-11f1-b39f-9f0c0405bcad" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-04-29T10:10:00Z</td><td>openbsd</td><td>5.43.11</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/9c5e620e-43b3-11f1-9c73-81ba4d2b23fc" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-09-04T20:03:00Z</td><td>linux</td><td>5.45.3</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/bd309acc-a89b-11f1-9ff0-b06a07ab1ab5" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-10-31T22:39:00Z</td><td>freebsd</td><td>5.45.5</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/ffaa241a-d57b-11f1-8b2d-def842255fba" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2025-11-26T09:45:00Z</td><td>solaris</td><td>5.43.6</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/b3435a68-caac-11f0-9b0b-8d1ec795df37" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-05-16T22:22:00Z</td><td>openbsd</td><td>5.43.11</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/c39c3272-5175-11f1-bc7c-d8c9600b0646" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-03-22T20:44:00Z</td><td>linux</td><td>5.43.10</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/dff8e03a-262f-11f1-9414-c1864702278c" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-03-25T15:25:00Z</td><td>linux</td><td>5.43.10</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/dc84903a-285e-11f1-b706-c93d68b209bf" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-07-11T08:37:00Z</td><td>freebsd</td><td>5.44.0 RC1</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/cc8bab1a-7d03-11f1-a679-b9a304611f2d" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-07-22T13:05:00Z</td><td>openbsd</td><td>5.45.0</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/0d4966ba-85ce-11f1-aab6-e2fc82ead71a" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-09-30T03:11:00Z</td><td>linux</td><td>5.45.4</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/a209f26c-bc7c-11f1-8b00-9fe887a85406" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-07-27T02:28:00Z</td><td>dragonfly</td><td>5.45.2</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/e884a9e6-8962-11f1-9ae4-aa7fdd29a5c9" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-03-31T16:34:00Z</td><td>solaris</td><td>5.43.10</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/7be36d30-2d1f-11f1-9a36-a64c7ef5a870" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-09-25T13:55:00Z</td><td>freebsd</td><td>5.45.4</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/b8265366-b8e8-11f1-87ca-b416e7d6502e" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-10-28T18:49:00Z</td><td>linux</td><td>5.45.5</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/566ffb54-d300-11f1-8c2e-bf44896edcfe" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-11-26T16:49:00Z</td><td>freebsd</td><td>5.45.6</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/6070677c-e9b9-11f1-90fd-fa2e3486bb9d" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2025-10-27T06:21:00Z</td><td>midnightbsd</td><td>5.43.5</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/2afcb080-b2fd-11f0-bc6a-acc5ebc4f5f4" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-10-25T22:44:00Z</td><td>dragonfly</td><td>5.45.5</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/b26ef88e-d0c5-11f1-981f-82ee4b4a1c81" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-10-01T01:27:00Z</td><td>dragonfly</td><td>5.45.4</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/47e1d244-bd37-11f1-b086-9f102cd52c47" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2025-11-19T14:32:00Z</td><td>dragonfly</td><td>5.43.5</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/8baabfee-c554-11f0-897e-e00ddb21c9c8" target="_blank">View</a></td><td></td></tr>
 <tr class="cpan-unknown"><td>2025-10-25T08:38:00Z</td><td>dragonfly</td><td>5.43.5</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/ea1614c4-b17d-11f0-b738-fcff2dfdb648" target="_blank">View</a></td></tr>
+				<td><a href="https://www.cpantesters.org/cpan/report/ea1614c4-b17d-11f0-b738-fcff2dfdb648" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-04-16T03:24:00Z</td><td>dragonfly</td><td>5.43.10</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/bf50b6a6-3943-11f1-a518-cc6095dcfce8" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-03-02T15:19:00Z</td><td>dragonfly</td><td>5.43.9</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/32a0219e-164b-11f1-9686-c4206cee240d" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-06-30T13:33:00Z</td><td>linux</td><td>5.44.0 RC1</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/3e868552-7488-11f1-b8eb-93b3919f947a" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-11-24T07:31:00Z</td><td>linux</td><td>5.45.6</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/19bed8a4-e7d9-11f1-9003-c0087fb7c631" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-04-23T17:04:00Z</td><td>dragonfly</td><td>5.43.10</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/89eaf884-3f36-11f1-98ec-d749bb7bbfac" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2025-11-27T08:37:00Z</td><td>cygwin</td><td>5.40.3</td><td>Peter John Acklam (PJACKLAM)</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/4d75037f-6c85-1014-a249-f265ef72f936" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-01-26T23:10:00Z</td><td>dragonfly</td><td>5.43.8</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/39e6f356-fb0c-11f0-87af-a21fcf328d1c" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-05-10T01:01:00Z</td><td>freebsd</td><td>5.43.11</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/d4d579e6-4c0b-11f1-9898-fc4b7e2c1315" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-11-30T13:43:00Z</td><td>linux</td><td>5.45.6</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/fda0e4c4-ecc3-11f1-88c1-ba8fda9c8177" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-06-10T05:44:00Z</td><td>freebsd</td><td>5.43.12</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/78064ba4-648f-11f1-b6ea-b69f8413a2e2" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-06-15T21:34:00Z</td><td>dragonfly</td><td>5.43.12</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/0e3f12b0-6902-11f1-ab29-e24922bb4f0c" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2025-11-20T05:35:00Z</td><td>freebsd</td><td>5.43.5</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/c4282220-c5d2-11f0-bb2d-97c3aba58693" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2025-12-22T10:18:00Z</td><td>freebsd</td><td>5.43.7</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/9e90da46-df1f-11f0-a8ee-e7318d100e74" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-06-26T09:06:00Z</td><td>dragonfly</td><td>5.44.0 RC1</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/58d96e8a-713e-11f1-ba63-f2001d0fb9ee" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-unknown"><td>2026-08-20T15:20:00Z</td><td>dragonfly</td><td>5.45.2</td><td>Carlos Guevara</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/bf3edfc4-9caa-11f1-8b5d-85d7c9152ba2" target="_blank">View</a></td><td></td></tr>
 </tbody></table>
+<h2>Mutation Report</h2>
+<h3>Mutation Summary</h3>
+<ul>
+<li><b>Score</b>: 100%</li>
+<li><b>Total</b>: 0</li>
+<li><b>Killed</b>: 
+0
+</li>
+<li><b>Survived</b>: 
+0
+</li>
+<li><b>Skipped (compile)</b>: 
+0
+ <em>(mutants that did not compile; not run and not in the score)</em></li>
+<li><b>Duplication</b>: no duplicate code blocks detected</li>
+</ul>
+<h3>Mutation Files</h3>
+
+<table border='1' cellpadding='5' class="sortable-table mut-table" data-sort-col="5" data-sort-order="asc" data-table-id="mut">
+
+<thead>
+<tr>
+<th class="sortable" onclick="sortTable(this, 0)"><span class="label">File</span> <span class="arrow">&#x25B2;</span></th>
+<th class="sortable" onclick="sortTable(this, 1)"><span class="label">Total</span> <span class="arrow">&#x25B2;</span></th>
+<th class="sortable" onclick="sortTable(this, 2)"><span class="label">Killed</span> <span class="arrow">&#x25B2;</span></th>
+<th class="sortable" onclick="sortTable(this, 3)"><span class="label">Survivors</span> <span class="arrow">&#x25B2;</span></th>
+<th class="sortable" onclick="sortTable(this, 4)"><span class="label">Skipped</span> <span class="arrow">&#x25B2;</span></th>
+<th class="sortable" onclick="sortTable(this, 5)"><span class="label">Score%</span> <span class="arrow active">&#x25B2;</span></th>
+<th class="sortable" onclick="sortTable(this, 6)"><span class="label">Complexity</span> <span class="arrow">&#x25B2;</span></th>
+<th class="sortable" onclick="sortTable(this, 7)" title="TER1=Statement, TER2=Branch, TER3=LCSAJ Path"><span class="label">TER1 / TER2 / TER3</span> <span class="arrow">&#x25B2;</span></th>
+<th class="sortable" onclick="sortTable(this, 8)"><span class="label">Dup%</span> <span class="arrow">&#x25B2;</span></th>
+</tr>
+</thead>
+<tbody>
+
+</tbody></table>
+
+<h2>Structural Coverage (Approximate)</h2>
+<div class='summary'>
+Statement Coverage: 56.25% (27 / 48)<br>
+Branch Coverage: 0.00% (0 / 6)<br>
+<em>Approximate LCSAJ derived from branch and statement coverage.</em>
+</div>
+<h2>Executive Summary</h2>
+<div class='summary'>
+Tests execute 56.25% of the code. No mutation data available yet — trigger the mutation workflow for fault detection analysis.
+</div>
 <footer>
 	<p>Project: <a href="https://github.com/nigelhorne/Grammar-Improver">Grammar-Improver</a></p>
-	<p><em>Last updated: 2026-10-29 03:20:39 - <a href="https://github.com/nigelhorne/Grammar-Improver/commit/839bc43c740b8a7496bfa0d6e5d340bb5fe6b530">commit <code>839bc43</code></a></em></p>
+	<p><em>Last updated: 2026-12-01 03:16:56 - <a href="https://github.com/nigelhorne/Grammar-Improver/commit/e7f713da06817fca8bd84c098900475a625a4d04">commit <code>e7f713d</code></a></em></p>
+	<p style="float: right; font-size: 0.85em; color: #999;">Powered by <a href="https://metacpan.org/dist/App-Test-Generator">App::Test::Generator 0.51</a></p>
 </footer>
-
 </body>
 </html>
